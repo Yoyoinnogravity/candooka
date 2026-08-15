@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="A live visual explainer of the North Magnetic Pole's Arctic drift." />
+    <title>North Magnetic Pole — Candooka</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="/" aria-label="Candooka home"><span class="brand-mark">C</span> CANDOOKA</a>
+      <p class="eyebrow">FIELD NOTE / 08.2026</p>
+      <a class="source-link" href="#sources">DATA &amp; SOURCES <span aria-hidden="true">↗</span></a>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="kicker">EARTH'S WANDERING COMPASS</p>
+          <h1>North is moving.</h1>
+          <p class="lede">The point a compass seeks is not the geographic pole. It is a moving feature of Earth’s liquid iron core—and it has been tracing a fast, curving route across the Arctic.</p>
+          <div class="hero-actions">
+            <a class="button" href="#map-section">Explore the route <span>↓</span></a>
+            <button class="text-button" id="play-route" type="button"><span class="play-icon">▶</span> Play movement</button>
+          </div>
+        </div>
+        <div class="metric-card">
+          <p class="metric-label">CURRENT MODEL POSITION <span>2025.0</span></p>
+          <p class="coordinates">85.76° N<br />139.30° E</p>
+          <div class="metric-rule"></div>
+          <div class="metric-row"><span>Drift</span><strong>~36 km / yr</strong></div>
+          <div class="metric-row"><span>Heading</span><strong>Toward Siberia</strong></div>
+        </div>
+      </section>
+
+      <section class="map-section" id="map-section" aria-labelledby="map-title">
+        <div class="section-heading">
+          <div><p class="kicker">1900 — 2030</p><h2 id="map-title">A century of drift,<br /><em>seen from above.</em></h2></div>
+          <p class="map-note">Drag to orbit · Scroll to zoom<br /><span class="legend-dot"></span> North magnetic pole</p>
+        </div>
+        <div class="map-frame">
+          <canvas id="pole-map" aria-label="Interactive globe map showing North Magnetic Pole moving from Canada toward Siberia"></canvas>
+          <div class="map-controls">
+            <button id="zoom-in" aria-label="Zoom in">+</button>
+            <button id="zoom-out" aria-label="Zoom out">−</button>
+            <button id="reset-map" aria-label="Reset globe view">⌖</button>
+          </div>
+          <div class="map-caption" id="map-caption"><span>1950</span><strong>Still lingering in the Canadian Arctic</strong></div>
+          <div class="north-label">TRUE NORTH<br /><span>90° N</span></div>
+        </div>
+        <div class="timeline" role="group" aria-label="Magnetic north timeline">
+          <button class="timeline-item" data-year="1900"><span></span>1900</button>
+          <button class="timeline-item" data-year="1950"><span></span>1950</button>
+          <button class="timeline-item" data-year="1990"><span></span>1990</button>
+          <button class="timeline-item active" data-year="2025"><span></span>2025</button>
+          <button class="timeline-item forecast" data-year="2030"><span></span>2030 <small>FORECAST</small></button>
+        </div>
+      </section>
+
+      <section class="reading">
+        <div class="section-label">OUR READ</div>
+        <div class="interpretation">
+          <p class="quote">“This is <em>not</em> a pole swap. It is a living field responding to flow far below us.”</p>
+          <div class="explanation">
+            <p>For centuries, magnetic north wandered slowly through the Canadian Arctic. In the 1990s it accelerated toward Siberia, reaching roughly 55 km per year in the 2000s. The latest model shows it has eased back to about 36 km per year—not stopped, and not moving in a straight line.</p>
+            <p>Our interpretation: the recent slowdown is a reminder to treat the pole as a measurement, not a destination. Its route reflects competing magnetic features deep in the outer core; small changes there can redraw navigation maps here.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="three-facts">
+        <article><span>01</span><h3>True north stays put.</h3><p>It is set by Earth’s rotation axis. Magnetic north is where field lines point vertically down.</p></article>
+        <article><span>02</span><h3>A compass needs context.</h3><p>The angle between magnetic and true north—declination—changes with place and time.</p></article>
+        <article><span>03</span><h3>The model is renewed.</h3><p>NOAA and BGS update the World Magnetic Model every five years to keep navigation calibrated.</p></article>
+      </section>
+    </main>
+
+    <footer id="sources">
+      <p>BUILT FROM THE WORLD MAGNETIC MODEL 2025</p>
+      <p>Source: <a href="https://www.ncei.noaa.gov/products/world-magnetic-model" target="_blank" rel="noreferrer">NOAA / NCEI</a> &amp; <a href="https://www.bgs.ac.uk/" target="_blank" rel="noreferrer">British Geological Survey</a></p>
+      <p>WMM2025 is valid through late 2029. 2030 position is a model forecast.</p>
+    </footer>
+    <script src="app.js"></script>
+  </body>
+</html>
