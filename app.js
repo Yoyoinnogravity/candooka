@@ -66,4 +66,38 @@ document.querySelector("#zoom-in").onclick=()=>{zoom=Math.min(1.5,zoom+.12);draw
 document.querySelector("#zoom-out").onclick=()=>{zoom=Math.max(.7,zoom-.12);draw()};
 document.querySelector("#reset-map").onclick=()=>{zoom=1;rotation=-28;draw()};
 document.querySelector("#play-route").onclick=()=>{clearInterval(playTimer);let i=0;const years=track.map(p=>p.year);select(years[0]);playTimer=setInterval(()=>{i++;if(i===years.length){clearInterval(playTimer);return}select(years[i])},800)};
+
+const bearingForm = document.querySelector("#bearing-form");
+const bearingInput = document.querySelector("#magnetic-bearing");
+const declinationInput = document.querySelector("#declination");
+const convergenceInput = document.querySelector("#convergence");
+const epochInput = document.querySelector("#epoch");
+const trueBearing = document.querySelector("#true-bearing");
+const gridBearing = document.querySelector("#grid-bearing");
+const normaliseBearing = value => ((value % 360) + 360) % 360;
+const displayBearing = value => `${normaliseBearing(value).toFixed(2)}°`;
+
+function applyCorrection(event) {
+  if (event) event.preventDefault();
+  const magnetic = Number(bearingInput.value);
+  const declination = Number(declinationInput.value);
+  const convergence = Number(convergenceInput.value);
+  if (![magnetic, declination, convergence].every(Number.isFinite)) return;
+  const trueValue = normaliseBearing(magnetic + declination);
+  trueBearing.textContent = displayBearing(trueValue);
+  gridBearing.textContent = displayBearing(trueValue - convergence);
+}
+
+bearingForm.addEventListener("submit", applyCorrection);
+[bearingInput, declinationInput, convergenceInput].forEach(input => input.addEventListener("input", applyCorrection));
+document.querySelector("#copy-result").addEventListener("click", async () => {
+  const note = `Magnetic bearing: ${displayBearing(Number(bearingInput.value))}\nDeclination (D): ${Number(declinationInput.value).toFixed(2)}°\nGrid convergence (γ): ${Number(convergenceInput.value).toFixed(2)}°\nEpoch: ${epochInput.value}\nTrue bearing: ${trueBearing.textContent}\nGrid bearing: ${gridBearing.textContent}\n\nConvention: D east-positive; γ grid-north east-positive.`;
+  try {
+    await navigator.clipboard.writeText(note);
+    document.querySelector("#copy-result").textContent = "COPIED";
+    setTimeout(() => document.querySelector("#copy-result").textContent = "COPY RESULTS", 1600);
+  } catch {
+    document.querySelector("#copy-result").textContent = "COPY UNAVAILABLE";
+  }
+});
 window.addEventListener("resize",sizeCanvas); sizeCanvas();

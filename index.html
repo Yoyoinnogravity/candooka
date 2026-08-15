@@ -22,9 +22,9 @@
         <div class="hero-copy">
           <p class="kicker">EARTH'S WANDERING COMPASS</p>
           <h1>North is moving.</h1>
-          <p class="lede">The point a compass seeks is not the geographic pole. It is a moving feature of Earth’s liquid iron core—and it has been tracing a fast, curving route across the Arctic.</p>
+          <p class="lede">A geodetic reference for magnetic-to-true bearing correction. The pole track gives context; the field workflow below keeps observations tied to an epoch, location, and model.</p>
           <div class="hero-actions">
-            <a class="button" href="#map-section">Explore the route <span>↓</span></a>
+            <a class="button" href="#correction-tool">Correct a bearing <span>↓</span></a>
             <button class="text-button" id="play-route" type="button"><span class="play-icon">▶</span> Play movement</button>
           </div>
         </div>
@@ -61,6 +61,31 @@
         </div>
       </section>
 
+      <section class="correction-section" id="correction-tool" aria-labelledby="correction-title">
+        <div class="tool-intro">
+          <p class="kicker">FIELD WORKFLOW / WMM2025</p>
+          <h2 id="correction-title">Make the north<br />reference explicit.</h2>
+          <p>Enter a declination calculated from an approved model at your observation epoch and position. This tool applies the bearing transformation; it does not infer a local magnetic field.</p>
+          <div class="formula">TRUE = MAGNETIC + DECLINATION<br />GRID = TRUE − CONVERGENCE</div>
+        </div>
+        <form class="correction-card" id="bearing-form">
+          <div class="form-meta"><span>BEARING CORRECTION</span><span>° / CLOCKWISE FROM NORTH</span></div>
+          <div class="input-grid">
+            <label>Observed magnetic bearing<input id="magnetic-bearing" type="number" min="0" max="360" step="0.01" value="45.00" required /><small>0–360°</small></label>
+            <label>Declination, D<input id="declination" type="number" min="-180" max="180" step="0.01" value="0.00" required /><small>east + / west −</small></label>
+            <label>Grid convergence, γ<input id="convergence" type="number" min="-180" max="180" step="0.01" value="0.00" required /><small>grid north east +</small></label>
+            <label>Observation epoch<input id="epoch" type="number" min="2025" max="2029.99" step="0.01" value="2026.62" required /><small>decimal year</small></label>
+          </div>
+          <button class="calculate-button" type="submit">Apply correction <span>→</span></button>
+          <div class="results" aria-live="polite">
+            <div><span>TRUE BEARING</span><strong id="true-bearing">45.00°</strong></div>
+            <div><span>GRID BEARING</span><strong id="grid-bearing">45.00°</strong></div>
+            <button class="copy-button" id="copy-result" type="button">COPY RESULTS</button>
+          </div>
+          <p class="tool-warning">Operational note: obtain D from WMM2025/IGRF (or your authority’s adopted model) at the project coordinates, altitude and epoch. Verify local survey-control, instrument and datum requirements separately.</p>
+        </form>
+      </section>
+
       <section class="reading">
         <div class="section-label">OUR READ</div>
         <div class="interpretation">
@@ -73,9 +98,9 @@
       </section>
 
       <section class="three-facts">
-        <article><span>01</span><h3>True north stays put.</h3><p>It is set by Earth’s rotation axis. Magnetic north is where field lines point vertically down.</p></article>
-        <article><span>02</span><h3>A compass needs context.</h3><p>The angle between magnetic and true north—declination—changes with place and time.</p></article>
-        <article><span>03</span><h3>The model is renewed.</h3><p>NOAA and BGS update the World Magnetic Model every five years to keep navigation calibrated.</p></article>
+        <article><span>01</span><h3>State the north.</h3><p>Label every bearing as magnetic, true, grid, or project north. They are not interchangeable.</p></article>
+        <article><span>02</span><h3>Carry the epoch.</h3><p>Declination changes with position, height and time. Record the model, release and decimal epoch used.</p></article>
+        <article><span>03</span><h3>Keep convergence separate.</h3><p>Grid convergence is projection geometry, not magnetic declination. Apply it independently when reducing to grid.</p></article>
       </section>
     </main>
 
